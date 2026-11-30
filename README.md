@@ -18,18 +18,35 @@ Plain HTML and CSS, with no build step. What's in the repo is what's served.
 | `contact-thanks.html`, `free-implant-report-thanks.html` | Pages shown after a form is submitted |
 | `impact/`, `case-costing/` | Campaign landing pages, each with a `thanks/` page (see below) |
 | `assets/site.css`, `assets/site.js` | Main-site styles and the mobile menu script |
+| `layout/header.html`, `layout/footer.html` | The shared header and footer, stamped into every main-site page by `scripts/layout.py` |
 | `assets/analytics.js` | Google Analytics, loaded by every page. The measurement ID is set here. |
 | `assets/img/`, `assets/video/` | Images and the two demo videos, copied from Squarespace |
 | `s/*.pdf` | PDFs that articles link to (same paths as on Squarespace) |
 | `netlify.toml` | Redirects (old Squarespace URL mappings, go.advantien.com) and headers |
 | `sitemap.xml`, `robots.txt` | For search engines. Add new pages to `sitemap.xml` by hand. |
 
-The header, navigation and footer are repeated in every main-site page. To change them,
-find and replace across the `.html` files.
+The header, navigation and footer are repeated in every main-site page, but you edit them in one
+place: change `layout/header.html` or `layout/footer.html`, then run
+
+    python3 scripts/layout.py
+
+to rewrite every page (it also marks the current page in the nav). `python3 scripts/layout.py --check`
+lists pages that are out of date. Landing pages are skipped.
+
+### Style
+The main site uses the same house style as the landing pages: navy `#0f3251`, teal `#12798b`,
+orange `#c0682f` for calls to action, Inter. The tokens are at the top of `assets/site.css`.
+
+### Leadership headshots (About)
+Each leader has a `<div class="headshot">` with initials. To add a photo, save a square image
+(at least 240×240) as `assets/img/team/<first-last>.jpg` and put
+`<img src="/assets/img/team/<first-last>.jpg" alt="" width="240" height="240">` inside that div
+in place of the initials.
 
 ### Adding an article
 1. Copy an existing file under `news-events/`, put it at a new dated path, and edit the title, date, description and body.
-2. Add it to the top of the list in `news-events.html`, and to the right category page.
+2. Add it to the top of the **Latest** list in `news-events.html`, and to the right category page.
+   Older press items live in the collapsed **Archive** list below it; their pages and URLs stay live.
 3. Add its URL to `sitemap.xml`.
 
 ## Landing pages

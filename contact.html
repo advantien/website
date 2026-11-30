@@ -14,7 +14,7 @@
 <link rel="icon" href="/assets/img/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Carlito:ital,wght@0,400;0,700;1,400;1,700&family=Jost:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/analytics.js" async></script>
 <script src="/assets/site.js" defer></script>
@@ -25,14 +25,38 @@
   <div class="wrap header-inner">
     <a class="logo" href="/"><img class="logo-dark" src="/assets/img/advantien-horizontal.svg" alt="Advantien" width="1642" height="308"><img class="logo-light" src="/assets/img/advantien-horizontal-white.svg" alt="" width="1642" height="308"></a>
     <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
-    <nav id="site-nav" class="site-nav" aria-label="Main"><ul><li class="has-sub"><button type="button" aria-expanded="false">About</button><ul><li><a href="/about">Company</a></li><li><a href="/news-events">Articles</a></li></ul></li><li class="has-sub"><button type="button" aria-expanded="false">Services</button><ul><li><a href="/overview">Overview</a></li><li><a href="/case-profitability-data-analytics">Case Profitability &amp; Data Analytics</a></li><li><a href="/implant-price-negotiations">Implant Price Negotiations</a></li><li><a href="/value-based-implant-purchasing">Value-Based Implant Purchasing</a></li><li><a href="/centralized-vendor-management">Centralized Vendor Management</a></li><li><a href="/reimbursement-optimization">Reimbursement Optimization</a></li></ul></li><li><a href="/faqs">FAQs</a></li><li><a href="/contact" aria-current="page">Contact</a></li><li class="cta"><a href="/free-implant-report">Free Implant Report</a></li><li class="nav-phone"><a href="tel:3038767644">☎ Call: (303) 876-7644</a></li></ul></nav>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <ul>
+        <li class="has-sub"><button type="button" aria-expanded="false">Services</button>
+          <ul>
+            <li><a href="/overview">Overview</a></li>
+            <li><a href="/case-costing/">Case Costing in COREintel</a></li>
+            <li><a href="/case-profitability-data-analytics">Case Profitability &amp; Data Analytics</a></li>
+            <li><a href="/implant-price-negotiations">Implant Price Negotiations</a></li>
+            <li><a href="/value-based-implant-purchasing">Value-Based Implant Purchasing</a></li>
+            <li><a href="/centralized-vendor-management">Centralized Vendor Management</a></li>
+            <li><a href="/reimbursement-optimization">Reimbursement Optimization</a></li>
+          </ul>
+        </li>
+        <li class="has-sub"><button type="button" aria-expanded="false">About</button>
+          <ul>
+            <li><a href="/about">Company</a></li>
+            <li><a href="/news-events">Articles</a></li>
+          </ul>
+        </li>
+        <li><a href="/faqs">FAQs</a></li>
+        <li><a href="/contact" aria-current="page">Contact</a></li>
+        <li class="nav-phone"><a href="tel:3038767644">Call (303) 876-7644</a></li>
+        <li class="cta"><a href="/free-implant-report">Free Implant Report</a></li>
+      </ul>
+    </nav>
   </div>
 </header>
 <main id="main">
 <section class="banner"><div class="wrap"><h1 class="eyebrow">Contact</h1><div class="banner-desc"><p>Get a no-obligation analysis</p></div></div></section>
 <div class="content wrap">
 <div class="row" style="--cols:12"><div class="col" style="--span:6"><p>For a free, no obligation analysis and report of your implant savings potential, contact Advantien today.</p>
-<form class="form" name="contact" method="POST" action="/contact-thanks" data-netlify="true" netlify-honeypot="bot-field">
+<form class="form form-card" name="contact" method="POST" action="/contact-thanks" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="contact">
 <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <fieldset class="field name"><legend>Name <span class="req" aria-hidden="true">*</span></legend><div class="pair"><label><span>First name</span><input name="first-name" autocomplete="given-name" required></label><label><span>Last name</span><input name="last-name" autocomplete="family-name" required></label></div></fieldset>
@@ -40,15 +64,46 @@
 <label class="field"><span>Email <span class="req" aria-hidden="true">*</span></span><input type="email" name="email" autocomplete="email" required></label>
 <label class="field"><span>Phone</span><input type="tel" name="phone" autocomplete="tel"></label>
 <label class="field"><span>How Can We Help? <span class="req" aria-hidden="true">*</span></span><span class="hint">Please do not include confidential or sensitive information in your message.</span><textarea name="how-can-we-help" rows="5" required></textarea></label>
-<button type="submit" class="btn">Submit</button></form></div><div class="col col-empty" style="--span:2"><div class="spacer"></div></div><div class="col" style="--span:4"><h3>➤ location</h3><h2>13009 S. Parker Rd. #200 <br/>Parker, CO 80134<br/></h2><h3>☎ Contact</h3><h2>info@advantien.com<br/>(303) 876-7644</h2><p> </p></div></div>
+<button type="submit" class="btn">Submit</button></form></div><div class="col col-empty" style="--span:2"><div class="spacer"></div></div><div class="col" style="--span:4"><div class="contact-card"><h3>Location</h3><p>13009 S. Parker Rd. #200<br>Parker, CO 80134</p><h3>Phone</h3><p><a href="tel:3038767644">(303) 876-7644</a></p><h3>Email</h3><p><a href="mailto:info@advantien.com">info@advantien.com</a></p></div></div></div>
 </div>
 </main>
 <footer class="site-footer">
-  <div class="wrap">
-    <h2 class="t-center">Contact us for a no obligation <a href="/free-implant-report"><strong>free implant spend report.</strong></a></h2>
-    <p class="t-center">13009 S. Parker Rd. #200 Parker, CO 80134 • <a href="tel:3038767644">(303) 876-7644</a> • <a href="mailto:info@advantien.com">info@advantien.com</a> • <a href="https://www.linkedin.com/company/advantien/" target="_blank" rel="noopener">Visit us on LinkedIn</a></p>
-    <p class="t-center small">© <span data-year>2026</span> Advantien</p>
+  <div class="footer-cta">
+    <div class="wrap">
+      <p>Find out what your implants should cost. Ask for a no-obligation <strong>free implant spend report</strong>.</p>
+      <a class="btn" href="/free-implant-report">Get your free report</a>
+    </div>
   </div>
+  <div class="wrap footer-cols">
+    <div class="footer-brand">
+      <img src="/assets/img/advantien-horizontal-white.svg" alt="Advantien" width="1642" height="308" loading="lazy">
+      <p>Supply chain services and data analytics for ambulatory surgery centers.</p>
+      <p>13009 S. Parker Rd. #200<br>Parker, CO 80134</p>
+      <p><a href="tel:3038767644">(303) 876-7644</a><br><a href="mailto:info@advantien.com">info@advantien.com</a></p>
+    </div>
+    <nav aria-label="Services">
+      <h2>Services</h2>
+      <ul>
+        <li><a href="/case-costing/">Case Costing</a></li>
+        <li><a href="/case-profitability-data-analytics">Data Analytics</a></li>
+        <li><a href="/implant-price-negotiations">Price Negotiations</a></li>
+        <li><a href="/value-based-implant-purchasing">Value-Based Purchasing</a></li>
+        <li><a href="/centralized-vendor-management">Vendor Management</a></li>
+        <li><a href="/reimbursement-optimization">Reimbursement</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Company">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/about">About</a></li>
+        <li><a href="/news-events">Articles</a></li>
+        <li><a href="/faqs">FAQs</a></li>
+        <li><a href="/contact">Contact</a></li>
+        <li><a href="https://www.linkedin.com/company/advantien/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-legal"><p>© <span data-year>2026</span> Advantien</p></div>
 </footer>
 </body>
 </html>
