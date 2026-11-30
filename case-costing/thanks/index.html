@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Thank you | Advantien Case Costing</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+body{margin:0}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.adv-cc section[id]{scroll-margin-top:12px}
+/* Same tokens and patterns as the Financial Impact page (.adv-impact), scoped to .adv-cc */
+.adv-cc{
+  --navy:#0f3251; --teal:#12798b; --orange:#c0682f;
+  --ink:#28414f; --slate:#41586a; --muted:#62798d;
+  --tile:#f1f6f8; --owash:#fdf4ed; --rule:#d8e1e6;
+  /* COREintel app colours, used only inside the product illustration */
+  --app-green:#117a65; --app-navy:#0e2a3d;
+  color-scheme:light;
+  background:#fff;color:var(--ink);
+  font-family:'Inter',-apple-system,system-ui,'Segoe UI',Helvetica,Arial,sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;
+  min-height:100vh;display:flex;flex-direction:column;
+}
+.adv-cc,.adv-cc *{box-sizing:border-box;margin:0;padding:0}
+.adv-cc .wrap{max-width:1080px;margin:0 auto;padding-inline:20px;width:100%}
+.adv-cc a{color:var(--navy)}
+.adv-cc a:hover{color:var(--teal)}
+
+/* Header */
+.adv-cc header{border-bottom:3px solid var(--navy);background:#fff}
+.adv-cc .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:16px}
+.adv-cc .brand{display:flex;align-items:center;gap:14px}
+.adv-cc .brand svg{height:28px;width:auto;display:block}
+.adv-cc .vbar{width:1px;height:18px;background:var(--rule)}
+.adv-cc .kick{font-size:11px;color:var(--teal);letter-spacing:.15em;text-transform:uppercase;font-weight:800}
+.adv-cc .toplinks{display:flex;align-items:center;gap:20px;font-size:14px}
+.adv-cc .toplinks a{color:var(--navy);text-decoration:none;font-weight:600;white-space:nowrap}
+.adv-cc .toplinks a:hover{color:var(--teal)}
+.adv-cc .toplinks a.pill{background:var(--orange);color:#fff;padding:8px 14px;border-radius:7px}
+.adv-cc .toplinks a.pill:hover{background:#a85825;color:#fff}
+@media (max-width:720px){.adv-cc .toplinks .hidemob{display:none}}
+@media (max-width:560px){.adv-cc .vbar,.adv-cc .kick{display:none}}
+
+/* Type */
+.adv-cc .eyebrow{color:var(--orange);font-size:12px;letter-spacing:.15em;text-transform:uppercase;font-weight:800}
+.adv-cc .eyebrow::after{content:"";display:block;width:26px;height:3px;background:var(--orange);margin-top:6px}
+.adv-cc h1{font-size:clamp(30px,4.6vw,46px);font-weight:800;line-height:1.1;letter-spacing:-.02em;
+  color:var(--navy);margin-top:16px;text-wrap:balance}
+.adv-cc h1 .t2{display:block;color:var(--teal)}
+.adv-cc h2{font-size:clamp(24px,3vw,32px);font-weight:800;line-height:1.16;letter-spacing:-.016em;
+  color:var(--navy);margin-top:14px;text-wrap:balance}
+.adv-cc h3{font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.005em;line-height:1.3}
+.adv-cc .lead{font-size:clamp(16px,1.9vw,18px);color:var(--ink);margin-top:16px;max-width:52ch;text-wrap:pretty}
+.adv-cc .lead b{color:var(--navy);font-weight:800}
+.adv-cc p.body{font-size:16px;color:var(--slate);margin-top:14px;max-width:56ch;text-wrap:pretty}
+.adv-cc .center{text-align:center}
+.adv-cc .center .eyebrow::after{margin-inline:auto}
+.adv-cc .center .lead,.adv-cc .center p.body{margin-inline:auto}
+
+/* Buttons */
+.adv-cc .btn{display:inline-block;background:var(--orange);color:#fff;font-weight:700;font-size:16px;
+  padding:14px 26px;border-radius:8px;text-align:center;border:none;cursor:pointer;font-family:inherit;text-decoration:none}
+.adv-cc .btn:hover{background:#a85825;color:#fff}
+.adv-cc .btn.ghost{background:transparent;color:var(--navy);border:1.5px solid var(--rule)}
+.adv-cc .btn.ghost:hover{border-color:var(--navy);color:var(--navy)}
+.adv-cc .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.adv-cc .fineline{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* Check points (same as Financial Impact) */
+.adv-cc .points{margin-top:20px;display:grid;gap:12px}
+.adv-cc .pt{display:flex;gap:12px;align-items:flex-start}
+.adv-cc .pt svg{color:var(--teal);flex-shrink:0;margin-top:1px}
+.adv-cc .pt .tx{font-size:15px;color:var(--slate)}
+.adv-cc .pt .tx b{color:var(--navy);font-weight:800}
+
+/* Sections */
+.adv-cc section{padding-block:76px}
+.adv-cc section.tint{background:var(--tile)}
+.adv-cc .mainbg{background:linear-gradient(180deg,#fff 0%,var(--tile) 100%)}
+.adv-cc .hero{padding-block:60px 72px}
+.adv-cc .cols{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+@media (max-width:860px){.adv-cc .cols{grid-template-columns:1fr;gap:40px}}
+
+/* Product illustration (hero) */
+.adv-cc .appcard{background:#fff;border:1px solid var(--rule);border-radius:12px;
+  box-shadow:0 8px 40px rgba(15,50,81,.14);padding:22px 22px 18px}
+.adv-cc .ac-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.adv-cc .ac-title{font-size:16px;font-weight:700;color:var(--app-navy);line-height:1.3}
+.adv-cc .ac-sub{font-size:12.5px;color:var(--slate);line-height:1.45}
+.adv-cc .ac-sub.m{color:var(--muted)}
+.adv-cc .ac-best{text-align:right}
+.adv-cc .ac-best .l{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--app-green);white-space:nowrap}
+.adv-cc .ac-best .v{font-size:34px;font-weight:800;letter-spacing:-.02em;color:var(--app-green);line-height:1.1;font-variant-numeric:tabular-nums}
+.adv-cc .ac-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--rule);
+  padding-block:9px;margin-top:14px;text-align:center}
+.adv-cc .ac-stats .l{font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.adv-cc .ac-stats .v{font-size:15px;font-weight:600;color:var(--app-navy);font-variant-numeric:tabular-nums;white-space:nowrap}
+.adv-cc .ac-chart{display:block;width:100%;height:auto;margin-top:12px}
+.adv-cc .ac-legend{border-top:1px solid var(--rule);padding-top:12px;margin-top:8px;display:grid;gap:6px}
+.adv-cc .ac-legend div{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--slate);line-height:1.35}
+.adv-cc .ac-legend b{color:var(--app-navy);font-weight:700}
+.adv-cc .badge{flex:none;width:19px;height:19px;border-radius:50%;color:#fff;font-size:11px;font-weight:800;
+  display:inline-flex;align-items:center;justify-content:center}
+@media (max-width:480px){.adv-cc .appcard{padding:16px 14px 14px}.adv-cc .ac-stats .v{font-size:12.5px;white-space:normal;line-height:1.35}.adv-cc .ac-stats .l{font-size:9.5px}.adv-cc .ac-best .v{font-size:28px}.adv-cc .ac-head{gap:10px}}
+.adv-cc .ac-note{font-size:11.5px;color:var(--muted);margin-top:12px}
+
+/* How it works */
+.adv-cc .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:40px;text-align:left}
+@media (max-width:760px){.adv-cc .steps{grid-template-columns:1fr}}
+.adv-cc .step{border-top:3px solid var(--navy);padding-top:16px}
+.adv-cc .step .n{font-size:12px;font-weight:800;letter-spacing:.15em;color:var(--teal)}
+.adv-cc .step h3{margin-top:6px}
+.adv-cc .step p{font-size:15px;color:var(--slate);margin-top:6px}
+
+/* Feature rows */
+.adv-cc .feat{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.adv-cc .feat.flip .copy{order:2}
+@media (max-width:860px){.adv-cc .feat{grid-template-columns:1fr;gap:32px}.adv-cc .feat.flip .copy{order:0}}
+
+/* App screenshots (transparent PNG/WebP with their own frame and shadow) */
+.adv-cc .caplink{display:block;cursor:zoom-in}
+.adv-cc .cap{display:block;width:auto;height:auto;max-width:100%;margin-inline:auto}
+.adv-cc .cap.tall{max-height:720px}
+.adv-cc .widefig{margin-top:36px}
+.adv-cc .widehead{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+@media (max-width:860px){.adv-cc .widehead{grid-template-columns:1fr;gap:8px}}
+.adv-cc .feat.flip.wideimg{grid-template-columns:1.3fr 1fr}
+@media (max-width:860px){.adv-cc .feat.flip.wideimg{grid-template-columns:1fr}}
+.adv-cc .modes-title{margin-top:44px;text-align:center}
+
+/* Modes */
+.adv-cc .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+@media (max-width:760px){.adv-cc .modes{grid-template-columns:1fr}}
+.adv-cc .mode{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:20px}
+.adv-cc .mode.mid{border-top:4px solid var(--navy)}
+.adv-cc .mode .k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.adv-cc .mode p{font-size:14.5px;color:var(--slate);margin-top:6px}
+
+/* Trust */
+.adv-cc .trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:40px}
+@media (max-width:760px){.adv-cc .trust{grid-template-columns:1fr;gap:24px}}
+.adv-cc .trust p{font-size:15px;color:var(--slate);margin-top:6px}
+
+/* Demo form (same as Financial Impact) */
+.adv-cc .john{margin-top:28px;border-left:3px solid var(--orange);padding-left:16px;font-size:14px;color:var(--slate)}
+.adv-cc .john b{color:var(--navy)}
+.adv-cc .john a{color:var(--navy);font-weight:700;text-decoration:none}
+.adv-cc .formcard{background:#fff;border-top:4px solid var(--navy);border-radius:10px;
+  padding:28px;box-shadow:0 8px 40px rgba(15,50,81,.14)}
+.adv-cc .ftitle{font-size:19px;font-weight:800;color:var(--navy);letter-spacing:-.01em}
+.adv-cc .fsub{font-size:13.5px;color:var(--slate);margin-top:4px}
+.adv-cc .fl{display:block;font-size:12px;font-weight:700;color:var(--navy);letter-spacing:.06em;
+  text-transform:uppercase;margin:16px 0 6px}
+.adv-cc .fl .opt{color:var(--muted);font-weight:600;text-transform:none;letter-spacing:0}
+.adv-cc input,.adv-cc select,.adv-cc textarea{width:100%;font:inherit;font-size:15px;
+  color:var(--ink);border:1.5px solid var(--rule);border-radius:6px;padding:11px 12px;background:#fff}
+.adv-cc input:focus,.adv-cc select:focus,.adv-cc textarea:focus{outline:2px solid var(--teal);
+  outline-offset:1px;border-color:var(--teal)}
+.adv-cc .frow{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+@media (max-width:480px){.adv-cc .frow{grid-template-columns:1fr}}
+.adv-cc .formcard .btn{display:block;width:100%;margin-top:22px}
+.adv-cc .formfine{font-size:12px;color:var(--muted);margin-top:12px;text-align:center}
+
+/* Footer */
+.adv-cc footer{background:#fff;border-top:1px solid var(--rule);padding-block:24px;font-size:12.5px;color:var(--muted)}
+.adv-cc .footrow{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.adv-cc .footrow svg{height:20px;width:auto;display:block}
+.adv-cc .footrow a{color:var(--navy);text-decoration:none;font-weight:600}
+</style>
+<style>
+.adv-cc main{flex:1;display:flex;align-items:center}
+.adv-cc .thanks{max-width:640px;margin-inline:auto;text-align:center}
+.adv-cc .thanks .eyebrow::after{margin-inline:auto}
+.adv-cc .thanks .lead{margin-inline:auto}
+.adv-cc .okmark{width:56px;height:56px;border-radius:50%;background:#fff;border:1.5px solid var(--rule);
+  display:flex;align-items:center;justify-content:center;margin:0 auto 22px;color:var(--teal);box-shadow:0 8px 24px rgba(15,50,81,.10)}
+.adv-cc .next{background:#fff;border-top:4px solid var(--navy);border-radius:10px;box-shadow:0 8px 40px rgba(15,50,81,.12);
+  padding:24px 26px;margin-top:32px;text-align:left}
+.adv-cc .next .points{margin-top:12px}
+.adv-cc .thanks .john{text-align:left;max-width:420px;margin:28px auto 0}
+.adv-cc .thanks .ctas{justify-content:center}
+</style>
+<script src="/assets/analytics.js" async></script>
+</head>
+<body>
+<div class="adv-cc">
+
+<header><div class="wrap topbar">
+  <div class="brand">
+    <a href="/" aria-label="Advantien home">
+    <svg viewBox="0 0 1642 308" role="img" aria-label="Advantien"><defs><linearGradient id="cc-logo-g1" x1="283.92" y1="0.28" x2="0" y2="308.28" gradientUnits="userSpaceOnUse"><stop stop-color="#0D7992"/><stop offset="1" stop-color="#5BC1E2"/></linearGradient></defs><path fill-rule="evenodd" clip-rule="evenodd" d="M169.68 0H111.16L0 302.4L192.92 63.28L169.68 0ZM89.04 241.92L3.92 307.72H65.8L89.04 241.92ZM98.28 235.2L221.2 139.72L284.2 308H215.88L189 235.2H98.28Z" fill="url(#cc-logo-g1)"/><g fill="#083344"><path d="M1509.54 74.032H1543.71L1608.97 181.328H1609.41V74.032H1641.6V233.968H1607.22L1542.17 126.896H1541.74V233.968H1509.54V74.032Z"/><path d="M1363.54 74.032H1480.49V103.6H1397.93V137.872H1473.7V165.2H1397.93V204.4H1482.24V233.968H1363.54V74.032Z"/><path d="M1296.54 74.032H1330.93V233.968H1296.54V74.032Z"/><path d="M1193.41 103.6H1146.54V74.032H1274.66V103.6H1227.79V233.968H1193.41V103.6Z"/><path d="M990.685 74.032H1024.85L1090.11 181.328H1090.55V74.032H1122.74V233.968H1088.36L1023.32 126.896H1022.88V233.968H990.685V74.032Z"/><path d="M875.389 172.144H915.904L896.194 113.456H895.756L875.389 172.144ZM878.674 74.032H913.933L972.406 233.968H936.709L924.883 198.352H866.41L854.146 233.968H819.544L878.674 74.032Z"/><path d="M785.579 233.968H746.816L696.227 74.032H731.486L766.307 186.48H766.745L802.004 74.032H837.482L785.579 233.968Z"/><path d="M584.929 204.4H615.589C620.553 204.4 625.371 203.579 630.043 201.936C634.715 200.293 638.876 197.605 642.526 193.872C646.176 189.989 649.096 184.987 651.286 178.864C653.476 172.741 654.571 165.275 654.571 156.464C654.571 148.4 653.768 141.157 652.162 134.736C650.702 128.165 648.22 122.565 644.716 117.936C641.212 113.307 636.54 109.797 630.7 107.408C625.006 104.869 617.925 103.6 609.457 103.6H584.929V204.4ZM550.546 74.032H617.998C628.072 74.032 637.416 75.6746 646.03 78.96C654.79 82.2453 662.309 87.1733 668.587 93.744C675.011 100.315 679.975 108.528 683.479 118.384C687.129 128.24 688.954 139.813 688.954 153.104C688.954 164.752 687.494 175.504 684.574 185.36C681.654 195.216 677.201 203.728 671.215 210.896C665.375 218.064 658.002 223.739 649.096 227.92C640.336 231.952 629.97 233.968 617.998 233.968H550.546V74.032Z"/><path d="M440.045 172.144H480.56L460.85 113.456H460.412L440.045 172.144ZM443.33 74.032H478.589L537.062 233.968H501.365L489.539 198.352H431.066L418.802 233.968H384.2L443.33 74.032Z"/></g></svg>
+    </a>
+    <div class="vbar"></div>
+    <div class="kick">Case Costing</div>
+  </div>
+  <nav class="toplinks">
+    <a class="hidemob" href="/" rel="noopener">advantien.com</a>
+    <a class="hidemob" href="tel:+17205284300">(720) 528-4300</a>
+  </nav>
+</div></header>
+
+<main class="mainbg"><section style="width:100%"><div class="wrap">
+  <div class="thanks">
+    <div class="okmark"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="eyebrow">Demo request received</div>
+    <h1>Thank you. <span class="t2">We&rsquo;ll be in touch soon.</span></h1>
+    <p class="lead">A member of our team will reach out by email to find a time for your COREintel case costing demo.</p>
+
+    <div class="next">
+      <h3>What happens next</h3>
+      <div class="points">
+        <div class="pt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tx"><b>We&rsquo;ll email you</b> to set up a time that works for you and anyone you&rsquo;d like to include.</div></div>
+        <div class="pt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tx"><b>A live walkthrough</b> of an estimate, from inputs to the full P&amp;L and the implant clusters.</div></div>
+        <div class="pt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="tx"><b>Your questions answered,</b> including how it would work with your center&rsquo;s data.</div></div>
+      </div>
+    </div>
+
+    <div class="john"><b>Can&rsquo;t wait?</b> John Cornely &middot; Business Development<br>
+      <a href="tel:+18434253696">843-425-3696</a> &nbsp;&middot;&nbsp;
+      <a href="mailto:jcornely@advantien.com">jcornely@advantien.com</a></div>
+
+    <div class="ctas">
+      <a class="btn ghost" href="/case-costing/">Back to case costing</a>
+    </div>
+  </div>
+</div></section></main>
+
+<footer><div class="wrap">
+  <div class="footrow">
+    <svg viewBox="0 0 1642 308" role="img" aria-label="Advantien"><defs><linearGradient id="cc-logo-g2" x1="283.92" y1="0.28" x2="0" y2="308.28" gradientUnits="userSpaceOnUse"><stop stop-color="#0D7992"/><stop offset="1" stop-color="#5BC1E2"/></linearGradient></defs><path fill-rule="evenodd" clip-rule="evenodd" d="M169.68 0H111.16L0 302.4L192.92 63.28L169.68 0ZM89.04 241.92L3.92 307.72H65.8L89.04 241.92ZM98.28 235.2L221.2 139.72L284.2 308H215.88L189 235.2H98.28Z" fill="url(#cc-logo-g2)"/><g fill="#083344"><path d="M1509.54 74.032H1543.71L1608.97 181.328H1609.41V74.032H1641.6V233.968H1607.22L1542.17 126.896H1541.74V233.968H1509.54V74.032Z"/><path d="M1363.54 74.032H1480.49V103.6H1397.93V137.872H1473.7V165.2H1397.93V204.4H1482.24V233.968H1363.54V74.032Z"/><path d="M1296.54 74.032H1330.93V233.968H1296.54V74.032Z"/><path d="M1193.41 103.6H1146.54V74.032H1274.66V103.6H1227.79V233.968H1193.41V103.6Z"/><path d="M990.685 74.032H1024.85L1090.11 181.328H1090.55V74.032H1122.74V233.968H1088.36L1023.32 126.896H1022.88V233.968H990.685V74.032Z"/><path d="M875.389 172.144H915.904L896.194 113.456H895.756L875.389 172.144ZM878.674 74.032H913.933L972.406 233.968H936.709L924.883 198.352H866.41L854.146 233.968H819.544L878.674 74.032Z"/><path d="M785.579 233.968H746.816L696.227 74.032H731.486L766.307 186.48H766.745L802.004 74.032H837.482L785.579 233.968Z"/><path d="M584.929 204.4H615.589C620.553 204.4 625.371 203.579 630.043 201.936C634.715 200.293 638.876 197.605 642.526 193.872C646.176 189.989 649.096 184.987 651.286 178.864C653.476 172.741 654.571 165.275 654.571 156.464C654.571 148.4 653.768 141.157 652.162 134.736C650.702 128.165 648.22 122.565 644.716 117.936C641.212 113.307 636.54 109.797 630.7 107.408C625.006 104.869 617.925 103.6 609.457 103.6H584.929V204.4ZM550.546 74.032H617.998C628.072 74.032 637.416 75.6746 646.03 78.96C654.79 82.2453 662.309 87.1733 668.587 93.744C675.011 100.315 679.975 108.528 683.479 118.384C687.129 128.24 688.954 139.813 688.954 153.104C688.954 164.752 687.494 175.504 684.574 185.36C681.654 195.216 677.201 203.728 671.215 210.896C665.375 218.064 658.002 223.739 649.096 227.92C640.336 231.952 629.97 233.968 617.998 233.968H550.546V74.032Z"/><path d="M440.045 172.144H480.56L460.85 113.456H460.412L440.045 172.144ZM443.33 74.032H478.589L537.062 233.968H501.365L489.539 198.352H431.066L418.802 233.968H384.2L443.33 74.032Z"/></g></svg>
+    <div>Parker, Colorado &nbsp;&middot;&nbsp; <a href="tel:+13038767644">(303) 876-7644</a>
+      &nbsp;&middot;&nbsp; <a href="mailto:info@advantien.com">info@advantien.com</a>
+      &nbsp;&middot;&nbsp; <a href="/" rel="noopener">www.advantien.com</a></div>
+  </div>
+</div></footer>
+
+</div>
+</body>
+</html>
