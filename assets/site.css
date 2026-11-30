@@ -40,8 +40,10 @@ strong { color: var(--navy); }
     radial-gradient(ellipse 340px 200px at 0 0, rgba(100, 195, 227, .28), transparent 70%),
     radial-gradient(ellipse 520px 140px at 60px -40px, rgba(100, 195, 227, .18), transparent 70%);
 }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 14px; padding-bottom: 14px; }
-.logo img { width: 120px; height: auto; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 22px; padding-bottom: 22px; }
+.logo { display: block; line-height: 0; }
+.logo img { width: 200px; height: auto; }
+.logo-light { display: none; }
 .site-nav ul { list-style: none; margin: 0; padding: 0; }
 .site-nav > ul { display: flex; gap: 26px; align-items: center; }
 .site-nav a, .site-nav button {
@@ -75,15 +77,16 @@ strong { color: var(--navy); }
 }
 .banner-desc p { margin: 0 auto; max-width: 760px; font: italic 400 clamp(34px, 5.4vw, 56px)/1.12 var(--body); color: var(--teal); }
 .banner-image {
-  margin-top: -88px; /* tuck under the header */
-  padding: 200px 0 170px;
+  padding: 200px 0 170px; /* top padding leaves room for the header sitting over the image */
   background: linear-gradient(rgba(8, 27, 51, .55), rgba(8, 27, 51, .55)), var(--bg) center/cover no-repeat;
 }
 .banner-image .eyebrow { color: var(--sky); }
 .banner-image .banner-desc p { color: #fff; font-style: normal; font-family: var(--display); font-weight: 400; }
-.has-image-banner .site-header { background: none; }
+/* On pages with a hero image the header floats over the image, so the image starts at the very top. */
+.has-image-banner .site-header { position: absolute; top: 0; left: 0; right: 0; background: none; }
 .has-image-banner .site-nav > ul > li > a, .has-image-banner .site-nav > ul > li > button { color: #fff; }
-.has-image-banner .logo img { filter: brightness(0) invert(1); }
+.has-image-banner .logo-dark { display: none; }
+.has-image-banner .logo-light { display: block; }
 
 /* ---------- content */
 .content { padding-top: 24px; padding-bottom: 64px; max-width: 908px; }
@@ -125,6 +128,16 @@ figure.image figcaption { font-size: 13px; text-align: center; margin-top: 8px; 
 .btn:hover { background: #6f4889; text-decoration: none; }
 .totop { font-size: 13px; }
 .video { width: 100%; border-radius: 4px; margin: 0 0 1.4em; background: var(--wash); }
+
+/* ---------- prose-width pages (home, services, about) */
+/* One centered column at a comfortable reading width; ch is measured in the body font. */
+.content.prose { max-width: calc(70ch + 2 * var(--gutter)); }
+.cta-row { margin: 28px 0 36px; }
+.callouts { margin-top: 40px; }
+.callout { border-top: 1px solid var(--rule); padding: 36px 0 12px; }
+.callout figure.image { margin: 0 0 16px; }
+.callout h3 { margin-top: 0; }
+.callout .more a { font-weight: 700; }
 
 /* ---------- forms */
 .form { margin: 0 0 1.5em; }
@@ -186,7 +199,8 @@ figure.image figcaption { font-size: 13px; text-align: center; margin-top: 8px; 
   .nav-phone { display: block; }
   .row { display: block; }
   .col-empty { display: none; }
-  .banner-image { padding: 170px 0 110px; }
+  .banner-image { padding: 150px 0 110px; }
+  .logo img { width: 160px; }
   .content { padding-bottom: 40px; }
   .quote blockquote { font-size: 21px; }
 }
