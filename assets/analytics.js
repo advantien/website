@@ -1,7 +1,7 @@
 // Google Analytics 4 — loaded by every page (main site and landing pages).
 // Set the measurement ID from GA → Admin → Data streams → advantien.com. Empty = analytics off.
 (function () {
-  var GA_ID = '';
+  var GA_ID = 'G-KMW84SECM5';
   if (!GA_ID) return;
   // Don't count local previews or Netlify deploy previews.
   if (!/(^|\.)advantien\.com$/.test(location.hostname)) return;
