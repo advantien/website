@@ -1,0 +1,89 @@
+# Netlify configuration — advantien.com (main site + campaign landing pages)
+# No build step: the repo root is served as-is. Main-site pages are flat .html files;
+# Netlify's pretty URLs serve /about from about.html, matching the old Squarespace URLs.
+# Landing pages live in folders (impact/, case-costing/) and are served with a trailing slash.
+
+[build]
+  publish = "."
+
+# ---- go.advantien.com (landing pages used to be their own Netlify site there)
+# go.advantien.com is a domain alias on this site; send everything to the same path here.
+[[redirects]]
+  from = "https://go.advantien.com/*"
+  to = "https://advantien.com/:splat"
+  status = 301
+  force = true
+
+# ---- Landing pages: no-slash convenience URLs. The printed QR code encodes advantien.com/impact.
+[[redirects]]
+  from = "/impact"
+  to = "/impact/"
+  status = 301
+
+[[redirects]]
+  from = "/case-costing"
+  to = "/case-costing/"
+  status = 301
+
+# ---- URL mappings carried over from Squarespace
+[[redirects]]
+  from = "/home"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/advantien-surgical-solutions"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/asc-profitability-roadmap"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/orthopedic-ascs-2024-growth-challenges"
+  to = "/news-events/2025/12/4/orthopedic-ascs-2024-growth-and-challenges"
+  status = 301
+
+[[redirects]]
+  from = "/orthopedic-implant-reimbursements-explained"
+  to = "/news-events/2025/12/4/asc-orthopedic-implant-reimbursements-explained"
+  status = 301
+
+[[redirects]]
+  from = "/6-steps-for-ascs-to-gain-surgeon-support-in-implant-price-negotiations"
+  to = "/news-events"
+  status = 301
+
+[[redirects]]
+  from = "/orthopedic-implant-revenue-management"
+  to = "/news-events"
+  status = 301
+
+[[redirects]]
+  from = "/coreintel"
+  to = "/case-profitability-data-analytics"
+  status = 301
+
+[[redirects]]
+  from = "/rfp"
+  to = "/implant-price-negotiations"
+  status = 301
+
+[[redirects]]
+  from = "/billing"
+  to = "/centralized-vendor-management"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
