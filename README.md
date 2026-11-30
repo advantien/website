@@ -71,38 +71,46 @@ a month across all forms. Forms only work on the deployed site, not in a local p
 
 ## One-time setup and cutover
 
-### 1. Netlify site
-1. Netlify → **Add new site → Import an existing project → GitHub** → this repo. The
-   Netlify GitHub App is already installed on the `advantien` org; grant it access to this repo.
-2. Leave the build command empty and set the publish directory to `.`. `netlify.toml` already does this.
-3. **Site configuration → Forms → enable form detection**, then redeploy.
-4. **Forms → Form notifications → Add notification → Email** for each of the four forms.
-   `impact-lead` and `case-costing-demo` went to jcornely@advantien.com on the old site.
-5. Test on the `*.netlify.app` URL: submit each form, check the emails arrive, and click through the pages.
+This repo deploys to the existing **advantien** Netlify site (`advantien.netlify.app`), the
+one that used to deploy `advantien/web-pages`. Reusing it keeps the site name, the
+`go.advantien.com` domain, form settings and past submissions.
+
+### 1. Point the Netlify site at this repo
+1. GitHub → `advantien` org → **Settings → GitHub Apps → Netlify → Configure** → give it
+   access to `advantien/website`.
+2. Netlify → advantien site → **Site configuration → Build & deploy → Continuous deployment →
+   Repository → Manage repository → Link to a different repository** → `advantien/website`,
+   branch `main`. Leave the build command empty; the publish directory is `.` (set in `netlify.toml`).
+3. Trigger a deploy. Form detection is already on, so the new `contact` and `free-report`
+   forms are picked up alongside `impact-lead` and `case-costing-demo`.
+4. **Forms → Form notifications → Add notification → Email** for `contact` and `free-report`.
+   The two landing-page forms keep their existing notifications.
+5. Test on `https://advantien.netlify.app`: click through the pages and submit each form.
+
+Until the DNS switch below, `go.advantien.com` serves this repo too, so `/impact/` and
+`/case-costing/` keep working at their old addresses, and so does the QR code
+(Squarespace still redirects `advantien.com/impact` there).
 
 ### 2. Google Analytics
-Create a GA4 property and web data stream for `advantien.com`, then put the measurement ID
-(`G-…`) in `assets/analytics.js`. It only reports on advantien.com, not on previews.
+Already set: the GA4 measurement ID lives in `assets/analytics.js`. It only reports on
+advantien.com and go.advantien.com, not on previews.
 
 ### 3. advantien.com (DNS is at GoDaddy)
 1. Netlify → **Domain management → Add a domain** → `advantien.com` (it will offer `www.advantien.com` too).
    Make `advantien.com` the primary domain, because that's the canonical URL Squarespace used.
+   Keep `go.advantien.com` on the site as a domain alias.
 2. GoDaddy → DNS for advantien.com:
    - **A** record `@` → `75.2.60.5` (replace the four Squarespace `198.x` A records)
-   - **CNAME** `www` → `<new-site>.netlify.app` (replace `ext-cust.squarespace.com`)
-   - Leave **MX** and **TXT** (SPF, Google verification) alone.
+   - **CNAME** `www` → `advantien.netlify.app` (replace `ext-cust.squarespace.com`)
+   - Leave **MX**, **TXT** (SPF, Google verification) and the `go` CNAME alone.
 3. Back in Netlify, wait for DNS to verify, then **HTTPS → Provision certificate**.
 4. Check `https://advantien.com`, `https://www.advantien.com` (redirects to the bare domain),
    `https://advantien.com/impact` (the landing page) and the forms on the live domain.
 
-### 4. go.advantien.com → this site
-1. On the old landing-pages Netlify site: **Forms → each form → Download as CSV**
-   to keep past submissions. They are deleted with the site.
-2. Old site → **Domain management** → remove `go.advantien.com`.
-3. This site → **Domain management → Add a domain alias** → `go.advantien.com`.
-4. GoDaddy → change the `go` CNAME to `<new-site>.netlify.app`.
-5. Check that `https://go.advantien.com/impact/` redirects to `https://advantien.com/impact/`.
-6. Delete the old Netlify site, and archive the `advantien/web-pages` GitHub repo.
+### 4. Send go.advantien.com to advantien.com
+Only after step 3 works: in `netlify.toml`, uncomment the `go.advantien.com` redirect and push.
+Then check that `https://go.advantien.com/impact/` lands on `https://advantien.com/impact/`.
+Archive the `advantien/web-pages` GitHub repo once this works.
 
 ### 5. Squarespace
 Once the live domain has served the Netlify site for a day or two without problems,

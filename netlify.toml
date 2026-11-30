@@ -6,13 +6,16 @@
 [build]
   publish = "."
 
-# ---- go.advantien.com (landing pages used to be their own Netlify site there)
-# go.advantien.com is a domain alias on this site; send everything to the same path here.
-[[redirects]]
-  from = "https://go.advantien.com/*"
-  to = "https://advantien.com/:splat"
-  status = 301
-  force = true
+# ---- go.advantien.com (landing pages used to be served only there)
+# go.advantien.com stays a domain alias on this site. Once advantien.com DNS points at
+# Netlify, uncomment this to send every go.advantien.com URL to the same path on advantien.com.
+# Do NOT enable it before then: Squarespace maps advantien.com/impact back to
+# go.advantien.com/impact/, so the two redirects would loop and break the printed QR code.
+# [[redirects]]
+#   from = "https://go.advantien.com/*"
+#   to = "https://advantien.com/:splat"
+#   status = 301
+#   force = true
 
 # ---- Landing pages: no-slash convenience URLs. The printed QR code encodes advantien.com/impact.
 [[redirects]]
