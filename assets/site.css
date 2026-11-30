@@ -1,21 +1,5 @@
-/* Advantien — main site styles. House style shared with the landing pages (impact/, case-costing/):
+/* Advantien — main site styles (tokens and header are in shared.css). House style shared with the landing pages (impact/, case-costing/):
    navy #0f3251, teal #12798b, orange #c0682f, Inter. */
-:root {
-  --navy: #0f3251;
-  --teal: #12798b;
-  --orange: #c0682f;
-  --orange-dark: #a85825;
-  --ink: #28414f;
-  --slate: #41586a;
-  --muted: #62798d;
-  --tile: #f1f6f8;
-  --owash: #fdf4ed;
-  --rule: #d8e1e6;
-  --sans: "Inter", -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
-  --wrap: 1080px;
-  --gutter: 24px;
-  --radius: 10px;
-}
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -37,38 +21,6 @@ strong { color: var(--navy); font-weight: 700; }
 .skip:focus { left: 8px; }
 :focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
-/* ---------- header */
-.site-header { position: relative; z-index: 20; background: #fff; border-bottom: 1px solid var(--rule); }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 18px; padding-bottom: 18px; }
-.logo { display: block; line-height: 0; }
-.logo img { width: 190px; height: auto; }
-.logo-light { display: none; }
-.site-nav ul { list-style: none; margin: 0; padding: 0; }
-.site-nav > ul { display: flex; gap: 28px; align-items: center; }
-.site-nav a, .site-nav button {
-  font: 600 15px/1 var(--sans);
-  color: var(--navy);
-  background: none; border: 0; padding: 8px 0; cursor: pointer;
-}
-.site-nav a:hover, .site-nav button:hover { color: var(--teal); text-decoration: none; }
-.site-nav [aria-current="page"], .site-nav .active > button { color: var(--teal); }
-.site-nav .cta a {
-  background: var(--orange); color: #fff; padding: 11px 16px; border-radius: 6px;
-}
-.site-nav .cta a:hover { background: var(--orange-dark); color: #fff; }
-.has-sub { position: relative; }
-.has-sub > button::after { content: ""; display: inline-block; margin-left: 6px; border: 4px solid transparent; border-top-color: currentColor; transform: translateY(2px); }
-.has-sub ul {
-  position: absolute; left: -18px; top: 100%;
-  min-width: 290px; padding: 10px 0;
-  background: #fff; border-top: 3px solid var(--teal); border-radius: 0 0 var(--radius) var(--radius);
-  box-shadow: 0 12px 36px rgba(15, 50, 81, .14);
-  display: none;
-}
-.has-sub ul a { display: block; padding: 10px 18px; font-size: 14.5px; font-weight: 500; }
-.has-sub:hover ul, .has-sub:focus-within ul, .has-sub.open ul { display: block; }
-.nav-phone { display: none; }
-.menu-toggle { display: none; }
 
 /* ---------- banners */
 .banner { text-align: center; padding: 64px 0 56px; background: var(--tile); }
@@ -94,12 +46,6 @@ strong { color: var(--navy); font-weight: 700; }
 .banner-sub { margin: 18px auto 0; max-width: 620px; font-size: 18px; color: var(--slate); }
 .banner-image .banner-sub { color: rgba(255, 255, 255, .88); }
 .banner-actions { margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-/* On pages with a hero image the header floats over the image, so the image starts at the very top. */
-.has-image-banner .site-header { position: absolute; top: 0; left: 0; right: 0; background: none; border-bottom-color: rgba(255, 255, 255, .18); }
-.has-image-banner .site-nav > ul > li > a, .has-image-banner .site-nav > ul > li > button { color: #fff; }
-.has-image-banner .site-nav > ul > li > a:hover, .has-image-banner .site-nav > ul > li > button:hover { color: #bfe3ea; }
-.has-image-banner .logo-dark { display: none; }
-.has-image-banner .logo-light { display: block; }
 
 /* ---------- content */
 .content { padding-top: 48px; padding-bottom: 72px; max-width: 908px; }
@@ -255,31 +201,9 @@ figure.image figcaption b { display: block; color: var(--navy); }
 
 /* ---------- small screens */
 @media (max-width: 920px) {
-  .menu-toggle {
-    display: inline-block; font: 700 14px/1 var(--sans);
-    background: none; border: 1.5px solid currentColor; border-radius: 6px; padding: 9px 13px; color: var(--navy); cursor: pointer;
-  }
-  .has-image-banner .menu-toggle { color: #fff; }
-  .site-nav {
-    display: none; position: absolute; left: 0; right: 0; top: 100%;
-    background: #fff; box-shadow: 0 14px 30px rgba(15, 50, 81, .15); padding: 8px var(--gutter) 20px;
-  }
-  .site-nav.open { display: block; }
-  .site-nav > ul { flex-direction: column; align-items: stretch; gap: 0; }
-  .site-nav > ul > li { border-bottom: 1px solid var(--rule); }
-  .site-nav a, .site-nav button, .has-image-banner .site-nav > ul > li > a, .has-image-banner .site-nav > ul > li > button {
-    display: block; width: 100%; text-align: left; padding: 14px 0; color: var(--navy);
-  }
-  .site-nav > ul > li.cta { border-bottom: 0; padding-top: 16px; }
-  .site-nav .cta a, .has-image-banner .site-nav > ul > li.cta > a { text-align: center; padding: 14px; color: #fff; }
-  .has-sub ul { position: static; box-shadow: none; border: 0; padding: 0 0 8px 14px; min-width: 0; }
-  .has-sub:hover ul { display: none; }
-  .has-sub.open ul { display: block; }
-  .nav-phone { display: block; }
   .row { display: block; }
   .col-empty { display: none; }
   .banner-image { padding: 140px 0 96px; }
-  .logo img { width: 160px; }
   .content { padding-top: 36px; padding-bottom: 48px; }
   .footer-cols { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
@@ -299,3 +223,4 @@ figure.image figcaption b { display: block; color: var(--navy); }
 
 /* Two-up callouts on wide screens (free implant report) */
 @media (min-width: 760px) { .callouts.grid-2 { grid-template-columns: 1fr 1fr; } }
+.form .opt { font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--muted); }

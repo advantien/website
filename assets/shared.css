@@ -1,0 +1,90 @@
+/* Advantien — shared by every page, including the landing pages (impact/, case-costing/):
+   design tokens and the site header. Main-site pages also load site.css. */
+:root {
+  --navy: #0f3251;
+  --teal: #12798b;
+  --orange: #c0682f;
+  --orange-dark: #a85825;
+  --ink: #28414f;
+  --slate: #41586a;
+  --muted: #62798d;
+  --tile: #f1f6f8;
+  --owash: #fdf4ed;
+  --rule: #d8e1e6;
+  --sans: "Inter", -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+  --wrap: 1080px;
+  --gutter: 24px;
+  --radius: 10px;
+}
+
+/* Self-contained so it works on pages that do not load site.css. */
+.site-header, .site-header *, .site-header *::before, .site-header *::after { box-sizing: border-box; }
+.site-header .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.site-header img { display: block; max-width: 100%; height: auto; }
+.site-header a { text-decoration: none; }
+.site-header a:focus-visible, .site-header button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+
+/* ---------- header */
+.site-header { position: relative; z-index: 20; background: #fff; border-bottom: 1px solid var(--rule); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 18px; padding-bottom: 18px; }
+.logo { display: block; line-height: 0; }
+.logo img { width: 190px; height: auto; }
+.logo-light { display: none; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; }
+.site-nav > ul { display: flex; gap: 28px; align-items: center; }
+.site-nav a, .site-nav button {
+  font: 600 15px/1 var(--sans);
+  color: var(--navy);
+  background: none; border: 0; padding: 8px 0; cursor: pointer;
+}
+.site-nav a:hover, .site-nav button:hover { color: var(--teal); text-decoration: none; }
+.site-nav [aria-current="page"], .site-nav .active > button { color: var(--teal); }
+.site-nav .cta a {
+  background: var(--orange); color: #fff; padding: 11px 16px; border-radius: 6px;
+}
+.site-nav .cta a:hover { background: var(--orange-dark); color: #fff; }
+.has-sub { position: relative; }
+.has-sub > button::after { content: ""; display: inline-block; margin-left: 6px; border: 4px solid transparent; border-top-color: currentColor; transform: translateY(2px); }
+.has-sub ul {
+  position: absolute; left: -18px; top: 100%;
+  min-width: 290px; padding: 10px 0;
+  background: #fff; border-top: 3px solid var(--teal); border-radius: 0 0 var(--radius) var(--radius);
+  box-shadow: 0 12px 36px rgba(15, 50, 81, .14);
+  display: none;
+}
+.has-sub ul a { display: block; padding: 10px 18px; font-size: 14.5px; font-weight: 500; }
+.has-sub:hover ul, .has-sub:focus-within ul, .has-sub.open ul { display: block; }
+.nav-phone { display: none; }
+.menu-toggle { display: none; }
+
+/* On pages with a hero image the header floats over the image, so the image starts at the very top. */
+.has-image-banner .site-header { position: absolute; top: 0; left: 0; right: 0; background: none; border-bottom-color: rgba(255, 255, 255, .18); }
+.has-image-banner .site-nav > ul > li > a, .has-image-banner .site-nav > ul > li > button { color: #fff; }
+.has-image-banner .site-nav > ul > li > a:hover, .has-image-banner .site-nav > ul > li > button:hover { color: #bfe3ea; }
+.has-image-banner .logo-dark { display: none; }
+.has-image-banner .logo-light { display: block; }
+
+@media (max-width: 920px) {
+  .menu-toggle {
+    display: inline-block; font: 700 14px/1 var(--sans);
+    background: none; border: 1.5px solid currentColor; border-radius: 6px; padding: 9px 13px; color: var(--navy); cursor: pointer;
+  }
+  .has-image-banner .menu-toggle { color: #fff; }
+  .site-nav {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    background: #fff; box-shadow: 0 14px 30px rgba(15, 50, 81, .15); padding: 8px var(--gutter) 20px;
+  }
+  .site-nav.open { display: block; }
+  .site-nav > ul { flex-direction: column; align-items: stretch; gap: 0; }
+  .site-nav > ul > li { border-bottom: 1px solid var(--rule); }
+  .site-nav a, .site-nav button, .has-image-banner .site-nav > ul > li > a, .has-image-banner .site-nav > ul > li > button {
+    display: block; width: 100%; text-align: left; padding: 14px 0; color: var(--navy);
+  }
+  .site-nav > ul > li.cta { border-bottom: 0; padding-top: 16px; }
+  .site-nav .cta a, .has-image-banner .site-nav > ul > li.cta > a { text-align: center; padding: 14px; color: #fff; }
+  .has-sub ul { position: static; box-shadow: none; border: 0; padding: 0 0 8px 14px; min-width: 0; }
+  .has-sub:hover ul { display: none; }
+  .has-sub.open ul { display: block; }
+  .nav-phone { display: block; }
+  .logo img { width: 160px; }
+}

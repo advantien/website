@@ -17,7 +17,8 @@ Plain HTML and CSS, with no build step. What's in the repo is what's served.
 | `news-events/category/*.html` | Category listings |
 | `contact-thanks.html`, `free-implant-report-thanks.html` | Pages shown after a form is submitted |
 | `impact/`, `case-costing/` | Campaign landing pages, each with a `thanks/` page (see below) |
-| `assets/site.css`, `assets/site.js` | Main-site styles and the mobile menu script |
+| `assets/shared.css` | Design tokens and the site header; loaded by every page, including the landing pages |
+| `assets/site.css`, `assets/site.js` | Main-site styles, and the menu script (also used by the landing pages) |
 | `layout/header.html`, `layout/footer.html` | The shared header and footer, stamped into every main-site page by `scripts/layout.py` |
 | `assets/analytics.js` | Google Analytics, loaded by every page. The measurement ID is set here. |
 | `assets/img/`, `assets/video/` | Images and the two demo videos, copied from Squarespace |
@@ -31,7 +32,8 @@ place: change `layout/header.html` or `layout/footer.html`, then run
     python3 scripts/layout.py
 
 to rewrite every page (it also marks the current page in the nav). `python3 scripts/layout.py --check`
-lists pages that are out of date. Landing pages are skipped.
+lists pages that are out of date. The landing pages get the same header (on `/case-costing/` its button
+is "Book a demo"), but keep their own styles and footer; `impact/thanks/` is left alone.
 
 ### Style
 The main site uses the same house style as the landing pages: navy `#0f3251`, teal `#12798b`,
@@ -57,8 +59,8 @@ in place of the initials.
 | `/case-costing/` | Case costing demo request page |
 
 Landing pages follow different rules from the main site:
-- One folder per page with `index.html` inside, self-contained. They don't use the site
-  header, footer or `site.css`.
+- One folder per page with `index.html` inside. They use the site header (stamped by
+  `scripts/layout.py`, styled by `assets/shared.css`) but not the site footer or `site.css`.
 - Styles are scoped under a page-specific class (`.adv-impact`) so pages can't affect each other.
 - House style: navy `#0f3251`, teal `#12798b`, orange `#c0682f`, Inter. See the Advantien
   project doc `claude/house-style.md`.
@@ -78,8 +80,8 @@ Landing pages follow different rules from the main site:
 
 | Form name | Where | Fields |
 |---|---|---|
-| `contact` | /contact | first/last name, organization, email, phone, message |
-| `free-report` | /free-implant-report (top and bottom; the `placement` field says which) | first/last name, email, phone |
+| `contact` | /contact | name, email, phone (optional), message |
+| `free-report` | /free-implant-report (top and bottom; the `placement` field says which) | name, email, phone (optional) |
 | `impact-lead` | /impact/ | see the page |
 | `case-costing-demo` | /case-costing/ | see the page |
 

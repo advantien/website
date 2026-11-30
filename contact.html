@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/shared.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/analytics.js" async></script>
 <script src="/assets/site.js" defer></script>
@@ -59,10 +60,9 @@
 <form class="form form-card" name="contact" method="POST" action="/contact-thanks" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="contact">
 <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-<fieldset class="field name"><legend>Name <span class="req" aria-hidden="true">*</span></legend><div class="pair"><label><span>First name</span><input name="first-name" autocomplete="given-name" required></label><label><span>Last name</span><input name="last-name" autocomplete="family-name" required></label></div></fieldset>
-<label class="field"><span>Organization <span class="req" aria-hidden="true">*</span></span><input type="text" name="organization" autocomplete="organization" required></label>
+<label class="field"><span>Name <span class="req" aria-hidden="true">*</span></span><input type="text" name="name" autocomplete="name" required></label>
 <label class="field"><span>Email <span class="req" aria-hidden="true">*</span></span><input type="email" name="email" autocomplete="email" required></label>
-<label class="field"><span>Phone</span><input type="tel" name="phone" autocomplete="tel"></label>
+<label class="field"><span>Phone <span class="opt">(optional)</span></span><input type="tel" name="phone" autocomplete="tel"></label>
 <label class="field"><span>How Can We Help? <span class="req" aria-hidden="true">*</span></span><span class="hint">Please do not include confidential or sensitive information in your message.</span><textarea name="how-can-we-help" rows="5" required></textarea></label>
 <button type="submit" class="btn">Submit</button></form></div><div class="col col-empty" style="--span:2"><div class="spacer"></div></div><div class="col" style="--span:4"><div class="contact-card"><h3>Location</h3><p>13009 S. Parker Rd. #200<br>Parker, CO 80134</p><h3>Phone</h3><p><a href="tel:3038767644">(303) 876-7644</a></p><h3>Email</h3><p><a href="mailto:info@advantien.com">info@advantien.com</a></p></div></div></div>
 </div>

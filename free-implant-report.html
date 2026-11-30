@@ -15,11 +15,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/shared.css">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/analytics.js" async></script>
 <script src="/assets/site.js" defer></script>
 </head>
-<body class="page-free-implant-report has-image-banner" id="top">
+<body class="page-free-implant-report" id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap header-inner">
@@ -53,15 +54,15 @@
   </div>
 </header>
 <main id="main">
-<section class="banner banner-image" style="--bg:url('/assets/img/unsplash-image-u4fycp3-kzy.jpg')"><div class="wrap"><h1 class="eyebrow">Free Implant Report</h1><div class="banner-desc"><p>Maximize Your Implant Value</p></div></div></section>
+<section class="banner"><div class="wrap"><h1 class="eyebrow">Free Implant Report</h1><div class="banner-desc"><p>Maximize Your Implant Value</p></div></div></section>
 <div class="content wrap">
 <div class="row" style="--cols:12"><div class="col" style="--span:6"><h1>Get your free implant spending report today</h1><p>Advantien offers a Free Implant Spend Report that is specially customized for your surgery center’s implant usage.  Based on your historical data, our report will capture how to effectively manage your costs and increase profits from your orthopedic and spine implants.</p><ul><li><p>User friendly charts and detailed summary reports on implant spend per surgeon, item, supplier, etc.</p></li><li><p>Insight where you center is spending money, identifying outliers, and uncovering savings opportunities</p></li><li><p>Ortho/spine implants are cross referenced with Advantien’s product database and categorized to help compare pricing of like-item implants</p></li></ul></div><div class="col col-empty" style="--span:1"><div class="spacer"></div></div><div class="col" style="--span:5"><h2>How to get started</h2><p>Get your free implant spending report by completing the form below. Upon submission, an Advantien team member will contact you and provide easy instructions on the data that is needed for the report. Our analysis team will take up to a week to complete your report, and you will be contacted once it is available.</p>
 <form class="form form-card" name="free-report" method="POST" action="/free-implant-report-thanks" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="free-report">
 <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-<fieldset class="field name"><legend>Name <span class="req" aria-hidden="true">*</span></legend><div class="pair"><label><span>First name</span><input name="first-name" autocomplete="given-name" required></label><label><span>Last name</span><input name="last-name" autocomplete="family-name" required></label></div></fieldset>
+<label class="field"><span>Name <span class="req" aria-hidden="true">*</span></span><input type="text" name="name" autocomplete="name" required></label>
 <label class="field"><span>Email <span class="req" aria-hidden="true">*</span></span><input type="email" name="email" autocomplete="email" required></label>
-<label class="field"><span>Phone <span class="req" aria-hidden="true">*</span></span><input type="tel" name="phone" autocomplete="tel" required></label>
+<label class="field"><span>Phone <span class="opt">(optional)</span></span><input type="tel" name="phone" autocomplete="tel"></label>
 <input type="hidden" name="placement" value="top">
 <button type="submit" class="btn">Request your free report</button></form></div></div>
 <div class="spacer"></div>
@@ -85,9 +86,9 @@
 <div class="row" style="--cols:12"><div class="col col-empty" style="--span:3"><div class="spacer"></div></div><div class="col" style="--span:6"><form class="form form-card" name="free-report" method="POST" action="/free-implant-report-thanks" data-netlify="true" netlify-honeypot="bot-field">
 <input type="hidden" name="form-name" value="free-report">
 <p class="hp"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-<fieldset class="field name"><legend>Name <span class="req" aria-hidden="true">*</span></legend><div class="pair"><label><span>First name</span><input name="first-name" autocomplete="given-name" required></label><label><span>Last name</span><input name="last-name" autocomplete="family-name" required></label></div></fieldset>
+<label class="field"><span>Name <span class="req" aria-hidden="true">*</span></span><input type="text" name="name" autocomplete="name" required></label>
 <label class="field"><span>Email <span class="req" aria-hidden="true">*</span></span><input type="email" name="email" autocomplete="email" required></label>
-<label class="field"><span>Phone <span class="req" aria-hidden="true">*</span></span><input type="tel" name="phone" autocomplete="tel" required></label>
+<label class="field"><span>Phone <span class="opt">(optional)</span></span><input type="tel" name="phone" autocomplete="tel"></label>
 <input type="hidden" name="placement" value="bottom">
 <button type="submit" class="btn">Request your free report</button></form></div><div class="col col-empty" style="--span:3"><div class="spacer"></div></div></div>
 </div>
