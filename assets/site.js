@@ -7,6 +7,14 @@
       var open = nav.classList.toggle('open');
       toggle.setAttribute('aria-expanded', open);
     });
+    // Close the mobile menu when an in-page link (e.g. "Book a demo" -> #demo) is used.
+    nav.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#"]');
+      if (a && nav.classList.contains('open')) {
+        nav.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+    });
   }
   document.querySelectorAll('.has-sub > button').forEach(function (btn) {
     btn.addEventListener('click', function () {

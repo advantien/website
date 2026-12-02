@@ -17,19 +17,38 @@ Plain HTML and CSS, with no build step. What's in the repo is what's served.
 | `news-events/category/*.html` | Category listings |
 | `contact-thanks.html`, `free-implant-report-thanks.html` | Pages shown after a form is submitted |
 | `impact/`, `case-costing/` | Campaign landing pages, each with a `thanks/` page (see below) |
-| `assets/site.css`, `assets/site.js` | Main-site styles and the mobile menu script |
+| `assets/shared.css` | Design tokens and the site header; loaded by every page, including the landing pages |
+| `assets/site.css`, `assets/site.js` | Main-site styles, and the menu script (also used by the landing pages) |
+| `layout/header.html`, `layout/footer.html` | The shared header and footer, stamped into every main-site page by `scripts/layout.py` |
 | `assets/analytics.js` | Google Analytics, loaded by every page. The measurement ID is set here. |
 | `assets/img/`, `assets/video/` | Images and the two demo videos, copied from Squarespace |
 | `s/*.pdf` | PDFs that articles link to (same paths as on Squarespace) |
 | `netlify.toml` | Redirects (old Squarespace URL mappings, go.advantien.com) and headers |
 | `sitemap.xml`, `robots.txt` | For search engines. Add new pages to `sitemap.xml` by hand. |
 
-The header, navigation and footer are repeated in every main-site page. To change them,
-find and replace across the `.html` files.
+The header, navigation and footer are repeated in every main-site page, but you edit them in one
+place: change `layout/header.html` or `layout/footer.html`, then run
+
+    python3 scripts/layout.py
+
+to rewrite every page (it also marks the current page in the nav). `python3 scripts/layout.py --check`
+lists pages that are out of date. The landing pages get the same header (on `/case-costing/` its button
+is "Book a demo"), but keep their own styles and footer; `impact/thanks/` is left alone.
+
+### Style
+The main site uses the same house style as the landing pages: navy `#0f3251`, teal `#12798b`,
+orange `#c0682f` for calls to action, Inter. The tokens are at the top of `assets/site.css`.
+
+### Leadership headshots (About)
+Each leader has a `<div class="headshot">` with initials. To add a photo, save a square image
+(at least 240×240) as `assets/img/team/<first-last>.jpg` and put
+`<img src="/assets/img/team/<first-last>.jpg" alt="" width="240" height="240">` inside that div
+in place of the initials.
 
 ### Adding an article
 1. Copy an existing file under `news-events/`, put it at a new dated path, and edit the title, date, description and body.
-2. Add it to the top of the list in `news-events.html`, and to the right category page.
+2. Add it to the top of the **Latest** list in `news-events.html`, and to the right category page.
+   Older press items live in the collapsed **Archive** list below it; their pages and URLs stay live.
 3. Add its URL to `sitemap.xml`.
 
 ## Landing pages
@@ -40,8 +59,8 @@ find and replace across the `.html` files.
 | `/case-costing/` | Case costing demo request page |
 
 Landing pages follow different rules from the main site:
-- One folder per page with `index.html` inside, self-contained. They don't use the site
-  header, footer or `site.css`.
+- One folder per page with `index.html` inside. They use the site header (stamped by
+  `scripts/layout.py`, styled by `assets/shared.css`) but not the site footer or `site.css`.
 - Styles are scoped under a page-specific class (`.adv-impact`) so pages can't affect each other.
 - House style: navy `#0f3251`, teal `#12798b`, orange `#c0682f`, Inter. See the Advantien
   project doc `claude/house-style.md`.
@@ -61,8 +80,8 @@ Landing pages follow different rules from the main site:
 
 | Form name | Where | Fields |
 |---|---|---|
-| `contact` | /contact | first/last name, organization, email, phone, message |
-| `free-report` | /free-implant-report (top and bottom; the `placement` field says which) | first/last name, email, phone |
+| `contact` | /contact | name, email, phone (optional), message |
+| `free-report` | /free-implant-report (top and bottom; the `placement` field says which) | name, email, phone (optional) |
 | `impact-lead` | /impact/ | see the page |
 | `case-costing-demo` | /case-costing/ | see the page |
 
