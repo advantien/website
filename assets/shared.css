@@ -19,17 +19,17 @@
 
 /* Self-contained so it works on pages that do not load site.css. */
 .site-header, .site-header *, .site-header *::before, .site-header *::after { box-sizing: border-box; }
-.site-header .wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.site-header .wrap { max-width: var(--wrap); margin: 0 auto; padding-inline: var(--gutter); }
 .site-header img { display: block; max-width: 100%; height: auto; }
 .site-header a { text-decoration: none; }
 .site-header a:focus-visible, .site-header button:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
 
 /* ---------- header */
 .site-header { position: relative; z-index: 20; background: #fff; border-bottom: 1px solid var(--rule); }
-.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 18px; padding-bottom: 18px; }
+.site-header .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 18px; padding-bottom: 18px; }
 .logo { display: block; line-height: 0; }
 .logo img { width: 190px; height: auto; }
-.logo-light { display: none; }
+.site-header .logo-light { display: none; }
 .site-nav ul { list-style: none; margin: 0; padding: 0; }
 .site-nav > ul { display: flex; gap: 28px; align-items: center; }
 .site-nav a, .site-nav button {
@@ -62,7 +62,7 @@
 .has-image-banner .site-nav > ul > li > a, .has-image-banner .site-nav > ul > li > button { color: #fff; }
 .has-image-banner .site-nav > ul > li > a:hover, .has-image-banner .site-nav > ul > li > button:hover { color: #bfe3ea; }
 .has-image-banner .logo-dark { display: none; }
-.has-image-banner .logo-light { display: block; }
+.has-image-banner .site-header .logo-light { display: block; }
 
 @media (max-width: 920px) {
   .menu-toggle {

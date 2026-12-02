@@ -23,7 +23,7 @@ strong { color: var(--navy); font-weight: 700; }
 
 
 /* ---------- banners */
-.banner { text-align: center; padding: 64px 0 56px; background: var(--tile); }
+.banner { text-align: center; padding: 64px 0 70px; background: var(--tile); border-bottom: 1px solid var(--rule); }
 .eyebrow {
   margin: 0 0 14px;
   font: 800 12px/1.6 var(--sans);
@@ -209,7 +209,7 @@ figure.image figcaption b { display: block; color: var(--navy); }
   .footer-brand { grid-column: 1 / -1; }
 }
 @media (max-width: 520px) {
-  .banner:not(.banner-image) { padding: 48px 0 40px; }
+  .banner:not(.banner-image) { padding: 48px 0 53px; }
   .banner-image { padding: 120px 0 72px; }
   .content.prose { font-size: 16px; }
   .lead { font-size: 17px; }
