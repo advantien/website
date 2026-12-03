@@ -16,7 +16,7 @@ import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?'
-         'family=Inter:wght@400;500;600;700;800&display=swap">')
+         'family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800&display=swap">')
 SHARED_CSS = '<link rel="stylesheet" href="/assets/shared.css">'
 SKIP = ('impact/', 'case-costing/', 'layout/', 'scripts/', 'node_modules/')
 
