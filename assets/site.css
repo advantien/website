@@ -183,6 +183,31 @@ figure.image figcaption b { display: block; color: var(--navy); }
 .pager { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid var(--rule); margin-top: 48px; padding-top: 20px; font-size: 14px; font-weight: 600; }
 .pager .older { text-align: right; }
 .thanks { padding: 24px 0 40px; }
+.post mark { background: rgba(18, 121, 139, .13); color: inherit; padding: 1px 3px; border-radius: 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.post-cta { margin: 32px 0; padding: 22px 28px; background: rgba(18, 121, 139, .08); border-left: 4px solid var(--teal); border-radius: 0 var(--radius) var(--radius) 0; }
+.post-cta p { margin: 0; font-size: 18px; color: var(--navy); }
+.post-cta a strong { color: inherit; }
+.post-cta a[href^="tel:"] { white-space: nowrap; }
+
+/* Product card in articles (same card as the top of case-costing/) */
+.post-card { --app-green: #117a65; --app-navy: #0e2a3d; max-width: 520px; margin: 36px auto; background: #fff; border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 8px 40px rgba(15, 50, 81, .14); padding: 22px 22px 18px; font-family: var(--sans); }
+.post-card .ac-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.post-card .ac-title { font-size: 16px; font-weight: 700; color: var(--app-navy); line-height: 1.3; }
+.post-card .ac-sub { font-size: 12.5px; color: var(--slate); line-height: 1.45; }
+.post-card .ac-sub.m { color: var(--muted); }
+.post-card .ac-best { text-align: right; }
+.post-card .ac-best .l { font-size: 10.5px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; color: var(--app-green); white-space: nowrap; }
+.post-card .ac-best .v { font-size: 34px; font-weight: 800; letter-spacing: -.02em; color: var(--app-green); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.post-card .ac-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-block: 1px solid var(--rule); padding-block: 9px; margin-top: 14px; text-align: center; }
+.post-card .ac-stats .l { font-size: 10.5px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.post-card .ac-stats .v { font-size: 15px; font-weight: 600; color: var(--app-navy); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.post-card .ac-chart { display: block; width: 100%; height: auto; margin-top: 12px; }
+.post-card .ac-legend { border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 8px; display: grid; gap: 6px; }
+.post-card .ac-legend div { display: flex; align-items: center; gap: 9px; font-size: 13px; color: var(--slate); line-height: 1.35; }
+.post-card .ac-legend b { color: var(--app-navy); font-weight: 700; }
+.post-card .badge { flex: none; width: 19px; height: 19px; border-radius: 50%; color: #fff; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.post-card .ac-note { font-size: 11.5px; color: var(--muted); margin-top: 12px; }
+@media (max-width: 480px) { .post-card { padding: 16px 14px 14px; } .post-card .ac-stats .v { font-size: 12.5px; white-space: normal; line-height: 1.35; } .post-card .ac-stats .l { font-size: 9.5px; } .post-card .ac-best .v { font-size: 28px; } .post-card .ac-head { gap: 10px; } }
 
 /* ---------- footer */
 .site-footer { background: var(--navy); color: rgba(255, 255, 255, .78); font-size: 15px; }
